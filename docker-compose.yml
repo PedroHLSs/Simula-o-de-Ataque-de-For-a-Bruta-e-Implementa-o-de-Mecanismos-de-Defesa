@@ -1,0 +1,87 @@
+version: "3.9"
+
+# =============================================================
+#  docker-compose.yml — Ambiente de Laboratório Isolado
+#  Atividade: Segurança de Credenciais e Autenticação — IFTM
+#
+#  Serviços:
+#    • app-vulneravel  → porta 5000 (alvo do ataque)
+#    • app-segura      → porta 5001 (após defesas)
+#    • kali-attacker   → máquina do atacante (Hydra + John)
+#
+#  Rede: lab-network (isolada — somente NAT interno)
+#  Uso: docker compose up --build
+# =============================================================
+
+networks:
+  lab-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+services:
+
+  # ── Aplicação VULNERÁVEL (alvo Fase 1) ─────────────────
+  app-vulneravel:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: alvo-vulneravel
+    command: python3 app_vulneravel.py
+    ports:
+      - "5000:5000"
+    networks:
+      lab-network:
+        ipv4_address: 172.28.0.10
+    volumes:
+      - ./logs_exemplo:/app/logs
+    environment:
+      - FLASK_ENV=development
+    labels:
+      - "lab.role=target"
+      - "lab.phase=1"
+
+  # ── Aplicação SEGURA (alvo Fase 2) ─────────────────────
+  app-segura:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: alvo-seguro
+    command: python3 app_segura.py
+    ports:
+      - "5001:5001"
+    networks:
+      lab-network:
+        ipv4_address: 172.28.0.11
+    volumes:
+      - ./logs_exemplo:/app/logs
+    environment:
+      - FLASK_ENV=production
+    labels:
+      - "lab.role=target"
+      - "lab.phase=2"
+
+  # ── Máquina do Atacante (Kali Linux) ───────────────────
+  kali-attacker:
+    image: kalilinux/kali-rolling:latest
+    container_name: atacante-kali
+    networks:
+      lab-network:
+        ipv4_address: 172.28.0.100
+    volumes:
+      - ./scripts:/scripts
+      - ./wordlists:/wordlists
+      - ./logs_exemplo:/logs
+    command: >
+      bash -c "
+        apt-get update -qq &&
+        apt-get install -y -qq hydra john curl &&
+        echo '✓ Ferramentas instaladas. Container pronto.' &&
+        tail -f /dev/null
+      "
+    depends_on:
+      - app-vulneravel
+      - app-segura
+    labels:
+      - "lab.role=attacker"

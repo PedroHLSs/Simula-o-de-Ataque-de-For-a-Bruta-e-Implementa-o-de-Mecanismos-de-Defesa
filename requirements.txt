@@ -1,0 +1,15 @@
+# Dependências — Atividade Segurança de Credenciais e Autenticação
+# Instalar: pip install -r requirements.txt
+
+# Framework web
+flask==3.0.3
+
+# Hashing seguro de senhas (bcrypt)
+werkzeug==3.0.3
+
+# TOTP / 2FA (RFC 6238)
+pyotp==2.9.0
+
+# Geração de QR Code para configuração do autenticador
+qrcode[pil]==7.4.2
+pillow==10.4.0

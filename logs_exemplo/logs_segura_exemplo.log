@@ -1,0 +1,12 @@
+2024-11-15 14:30:01 | WARNING  | FALHA LOGIN | IP=192.168.56.101 | user=admin | tentativa=1/3
+2024-11-15 14:30:02 | WARNING  | FALHA LOGIN | IP=192.168.56.101 | user=admin | tentativa=2/3
+2024-11-15 14:30:03 | WARNING  | FALHA LOGIN | IP=192.168.56.101 | user=admin | tentativa=3/3
+2024-11-15 14:30:03 | CRITICAL | IP BLOQUEADO | IP=192.168.56.101 | tentativas=3 | desbloqueio em 300s
+2024-11-15 14:30:04 | WARNING  | ACESSO BLOQUEADO | IP=192.168.56.101 | restam 299s
+2024-11-15 14:30:05 | WARNING  | ACESSO BLOQUEADO | IP=192.168.56.101 | restam 298s
+2024-11-15 14:30:06 | WARNING  | ACESSO BLOQUEADO | IP=192.168.56.101 | restam 297s
+[... Hydra continua tentando, mas todas as requisições retornam HTTP 429 ...]
+2024-11-15 14:35:03 | INFO     | BLOQUEIO EXPIRADO | IP=192.168.56.101
+[--- Novo acesso legítimo do aluno ---]
+2024-11-15 14:35:10 | INFO     | CREDENCIAIS OK | IP=192.168.56.102 | user=admin | aguardando 2FA
+2024-11-15 14:35:25 | INFO     | 2FA OK | user=admin | LOGIN COMPLETO
